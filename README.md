@@ -8,6 +8,8 @@ Hệ thống tích hợp dữ liệu từ ba nền tảng quảng cáo Google Ad
 
 Dự án áp dụng kiến trúc Medallion gồm ba lớp Bronze, Silver và Gold, đồng thời triển khai hệ thống giám sát hạ tầng bằng Prometheus và Grafana.
 
+Dashbroad: https://thaovy4505-svg.github.io/King-studio-dashbroad/  
+
 ## 2. Kiến trúc hệ thống
 
 ## Architecture
@@ -178,18 +180,50 @@ Các chỉ số chính:
 - Doanh thu mua hàng trong ứng dụng.
 - Số lượt hiển thị quảng cáo và doanh thu quảng cáo.
 
-## 5. Giám sát và cảnh báo hệ thống
+## 5. Analytics Dashboard
+
+Dự án xây dựng dashboard trực quan hóa dữ liệu từ Gold Layer, hỗ trợ theo dõi hiệu quả marketing, phân tích hành vi người dùng và đánh giá các chỉ số kinh doanh.
+
+### Live Dashboard & Source Code
+
+- 🌐 [Xem Live Dashboard](https://thaovy4505-svg.github.io/King-studio-dashbroad/)
+- 💻 [Dashboard Source Code](https://github.com/thaovy4505-svg/King-studio-dashbroad)
+
+### 5.1. Dashboard Modules
+
+| Dashboard | Nội dung phân tích |
+|---|---|
+| Overview | Tổng quan hiệu quả marketing, chi phí quảng cáo, lượt cài đặt và các chỉ số hành vi người dùng |
+| User Behaviour | Phân tích engagement, DAU, sessions, revenue và level progression của người dùng Candy Crush Saga |
+| Marketing Performance | Phân tích hiệu quả quảng cáo theo Campaign, Adset và Ad; đánh giá các chỉ số CTR, CPI, ROAS và hiệu suất chuyển đổi |
+| Revenue Analysis | Phân tích các chỉ số doanh thu người dùng và hiệu quả monetization dựa trên dữ liệu hiện có |
+
+### 5.2. Dashboard Technologies
+
+| Thành phần | Công nghệ |
+|---|---|
+| Frontend | HTML, CSS, JavaScript |
+| Data Source | CSV datasets exported from BigQuery Gold Layer |
+| Data Processing | JavaScript |
+| Hosting | GitHub Pages |
+
+Dashboard được triển khai dưới dạng web application tĩnh, sử dụng các tập dữ liệu CSV được export từ BigQuery Gold Layer. JavaScript xử lý dữ liệu và hiển thị các metrics thông qua các biểu đồ, bảng phân tích và KPI trực quan.
+
+Dashboard được thiết kế theo hướng hỗ trợ khám phá dữ liệu, so sánh hiệu quả marketing giữa các cấp độ quảng cáo và theo dõi xu hướng hành vi người dùng.
+
+**Lưu ý:** Dashboard hiện sử dụng dữ liệu CSV được export từ BigQuery Gold Layer, chưa kết nối trực tiếp với BigQuery và chưa hỗ trợ cập nhật dữ liệu realtime.
+## 6. Giám sát và cảnh báo hệ thống
 
 Dự án triển khai hệ thống monitoring nhằm theo dõi tình trạng hoạt động và mức tiêu thụ tài nguyên của máy chủ EC2 cũng như các Docker container.
 
-### 5.1. Các thành phần
+### 6.1. Các thành phần
 
 - **Prometheus:** Thu thập và lưu trữ metrics, thời gian lưu dữ liệu được cấu hình là ba ngày.
 - **Node Exporter:** Thu thập thông tin tài nguyên của máy chủ EC2.
 - **cAdvisor:** Thu thập metrics của các Docker container.
 - **Grafana:** Trực quan hóa metrics và thiết lập cảnh báo.
 
-### 5.2. Các Prometheus scrape targets
+### 6.2. Các Prometheus scrape targets
 
 | Job           | Target               |
 | ------------- | -------------------- |
@@ -197,7 +231,7 @@ Dự án triển khai hệ thống monitoring nhằm theo dõi tình trạng ho�
 | Node Exporter | `node-exporter:9100` |
 | cAdvisor      | `cadvisor:8080`      |
 
-### 5.3. Cấu hình cảnh báo
+### 6.3. Cấu hình cảnh báo
 
 Các cảnh báo Grafana đã được tạo:
 
@@ -208,7 +242,7 @@ Các cảnh báo Grafana đã được tạo:
 
 Grafana được cấu hình Discord Contact Point để gửi thông báo khi phát sinh cảnh báo.
 
-## 6. Theo dõi chi phí BigQuery
+## 7. Theo dõi chi phí BigQuery
 
 Dự án sử dụng truy vấn trên `region-us.INFORMATION_SCHEMA.JOBS_BY_PROJECT` để theo dõi hoạt động truy vấn BigQuery.
 
@@ -222,11 +256,11 @@ Chi phí ước tính sử dụng mức giá giả định 6,25 USD/TiB cho xử
 
 Đây là số liệu ước tính cho chi phí xử lý truy vấn, không phải hóa đơn thanh toán thực tế và chưa bao gồm các khoản phí khác như lưu trữ dữ liệu.
 
-## 7. Tự động hóa CI/CD
+## 8. Tự động hóa CI/CD
 
 Dự án sử dụng GitHub Actions để kiểm tra mã nguồn và tự động triển khai phiên bản mới lên máy chủ EC2.
 
-### 7.1. Continuous Integration (CI)
+### 8.1. Continuous Integration (CI)
 
 Workflow CI thực hiện các bước:
 
@@ -235,7 +269,7 @@ Workflow CI thực hiện các bước:
 - Kiểm tra tính hợp lệ của cấu hình Docker Compose.
 - Kiểm tra lỗi định dạng và khoảng trắng trong Git diff.
 
-### 7.2. Continuous Deployment (CD)
+### 8.2. Continuous Deployment (CD)
 
 Workflow CD được kích hoạt sau khi CI thành công trên nhánh `main`.
 
@@ -251,7 +285,7 @@ Thư mục dự án trên EC2:
 
 `/home/ubuntu/king-studio-data-platform`
 
-### 7.3. Git Workflow
+### 8.3. Git Workflow
 
 Dự án áp dụng quy trình phát triển dựa trên Git branch và Pull Request:
 
@@ -264,7 +298,7 @@ Dự án áp dụng quy trình phát triển dựa trên Git branch và Pull Req
 7. GitHub Actions sử dụng AWS OIDC và Systems Manager để triển khai phiên bản mới lên EC2.
 
 
-## 8. Cấu trúc thư mục dự án
+## 9. Cấu trúc thư mục dự án
 
 ```
 .
@@ -328,7 +362,7 @@ Dự án áp dụng quy trình phát triển dựa trên Git branch và Pull Req
 
 ```
 
-## 9. Môi trường triển khai
+## 10. Môi trường triển khai
 
 Hệ thống được triển khai trên máy chủ AWS EC2 sử dụng Ubuntu. Docker Compose quản lý các dịch vụ:
 
@@ -344,7 +378,7 @@ BigQuery được sử dụng làm kho dữ liệu trung tâm.
 
 **Lưu ý về hạ tầng:** Dự án hiện triển khai máy chủ xử lý trên AWS EC2, thay vì Google Cloud Compute Engine như yêu cầu hạ tầng ban đầu. Google BigQuery vẫn được sử dụng làm nền tảng lưu trữ và xử lý dữ liệu.
 
-## 10. Bảo mật thông tin
+## 11. Bảo mật thông tin
 
 - API token và mật khẩu được lưu trong biến môi trường hoặc tệp cấu hình bảo mật.
 - Google Cloud Service Account JSON không được đưa lên GitHub.
@@ -354,7 +388,7 @@ BigQuery được sử dụng làm kho dữ liệu trung tâm.
 
 Không công khai API token, mật khẩu, private key, Service Account JSON hoặc các thông tin xác thực trong tài liệu và repository.
 
-## 11. Phạm vi triển khai hiện tại
+## 12. Phạm vi triển khai hiện tại
 
 Các hạng mục đã được triển khai:
 
