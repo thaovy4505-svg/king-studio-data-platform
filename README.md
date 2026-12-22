@@ -403,3 +403,15 @@ Các hạng mục đã được triển khai:
 - Tự động hóa kiểm tra và triển khai bằng GitHub Actions.
 
 Các dashboard phục vụ phân tích nghiệp vụ và khai thác insight sẽ được tiếp tục hoàn thiện trong giai đoạn tiếp theo.
+
+## 13. Future Improvements
+
+Các định hướng phát triển tiếp theo nhằm nâng cao khả năng phân tích, độ tin cậy và hiệu quả vận hành của nền tảng dữ liệu:
+
+- Tự động cập nhật Dashboard: Hoàn thiện quy trình tự động refresh dữ liệu từ BigQuery thông qua Serving Layer, hạn chế việc export và cập nhật CSV thủ công.
+- Nâng cao Data Quality: Bổ sung các kiểm tra chất lượng dữ liệu như dữ liệu thiếu, trùng lặp, sai định dạng và các giá trị bất thường.
+- Tăng cường Pipeline Monitoring: Mở rộng khả năng giám sát trạng thái pipeline, độ trễ dữ liệu và tính ổn định của các quy trình ETL.
+- Advanced Marketing Analytics: Phát triển các phân tích chuyên sâu về hiệu quả chiến dịch, phân bổ ngân sách quảng cáo và tối ưu các chỉ số CPI, CTR, ROAS.
+- User Behavior & Monetization Analytics: Mở rộng phân tích retention, cohort, user lifecycle và hiệu quả monetization nhằm đánh giá chất lượng người dùng sau acquisition.
+- Machine Learning Integration: Nghiên cứu ứng dụng Machine Learning vào dự đoán churn, phân tích hành vi người dùng và tối ưu hiệu quả chiến dịch marketing.
+- Scalability & Cost Optimization: Tối ưu hiệu suất xử lý dữ liệu, truy vấn BigQuery và tài nguyên hạ tầng nhằm nâng cao khả năng mở rộng và kiểm soát chi phí vận hành.
